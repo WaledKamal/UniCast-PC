@@ -1,0 +1,439 @@
+<Window x:Class="UniCastPC.SetupWizardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="UniCast PC — Setup Wizard"
+        Width="540"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        FontFamily="Segoe UI Variable Text, Segoe UI">
+
+    <Window.Resources>
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Background" Value="#0EA5E9"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.9"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.78"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.4"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryBtn" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#283856"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.45"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PresetRadioCard" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Card"
+                                Background="#152035"
+                                BorderBrush="#263652"
+                                BorderThickness="1.2"
+                                CornerRadius="10"
+                                Padding="13,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <Ellipse x:Name="OuterRing" Width="16" Height="16" Stroke="#475569" StrokeThickness="1.5"/>
+                                    <Ellipse x:Name="InnerDot" Width="8" Height="8" Fill="#38BDF8" Visibility="Collapsed"/>
+                                </Grid>
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="Background" Value="#1B2A44"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="Background" Value="#172D4A"/>
+                                <Setter TargetName="Card" Property="BorderBrush" Value="#38BDF8"/>
+                                <Setter TargetName="OuterRing" Property="Stroke" Value="#38BDF8"/>
+                                <Setter TargetName="InnerDot" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="12"
+            Background="#0F172A"
+            BorderBrush="#273854"
+            BorderThickness="1"
+            CornerRadius="15">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="22" ShadowDepth="5" Direction="270" Opacity="0.6" Color="#000000"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <Border Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Padding="18,0,12,0">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Viewbox Width="18" Height="18" Margin="0,0,9,0">
+                            <Canvas Width="24" Height="24">
+                                <Path Stroke="#38BDF8" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Data="M2,16.1 A5,5 0 0,1 5.9,20 M2,12.05 A9,9 0 0,1 9.95,20"/>
+                                <Ellipse Fill="#38BDF8" Width="3" Height="3" Canvas.Left="1" Canvas.Top="18.5"/>
+                                <Path Stroke="#E2E8F0" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      Data="M2,8 V6 A2,2 0 0,1 4,4 H20 A2,2 0 0,1 22,6 V18 A2,2 0 0,1 20,20 H14"/>
+                            </Canvas>
+                        </Viewbox>
+                        <TextBlock Text="UniCast PC" Foreground="#F8FAFC" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <Border Background="#17253D" BorderBrush="#263B5E" BorderThickness="1" CornerRadius="4" Padding="6,1.5" Margin="9,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="SETUP WIZARD" Foreground="#38BDF8" FontSize="9.5" FontWeight="Bold"/>
+                        </Border>
+                    </StackPanel>
+
+                    <Button Content="✕" Width="28" Height="26" HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Background="Transparent" Foreground="#94A3B8" BorderThickness="0" Cursor="Hand"
+                            Click="CloseWizard_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Step Indicator Pills -->
+            <Grid Grid.Row="1" Margin="18,0,18,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border x:Name="PillStep1" Grid.Column="0" Background="#172D4A" BorderBrush="#38BDF8" BorderThickness="1" CornerRadius="7" Padding="8,6">
+                    <TextBlock x:Name="PillStep1Text" Text="1. System &amp; Network" Foreground="#F8FAFC" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                </Border>
+                <Border x:Name="PillStep2" Grid.Column="2" Background="#141F33" BorderBrush="#243451" BorderThickness="1" CornerRadius="7" Padding="8,6">
+                    <TextBlock x:Name="PillStep2Text" Text="2. Find Smart TV" Foreground="#94A3B8" FontSize="11" FontWeight="Medium" HorizontalAlignment="Center"/>
+                </Border>
+                <Border x:Name="PillStep3" Grid.Column="4" Background="#141F33" BorderBrush="#243451" BorderThickness="1" CornerRadius="7" Padding="8,6">
+                    <TextBlock x:Name="PillStep3Text" Text="3. Preset &amp; Finish" Foreground="#94A3B8" FontSize="11" FontWeight="Medium" HorizontalAlignment="Center"/>
+                </Border>
+            </Grid>
+
+            <!-- Step Body -->
+            <Grid Grid.Row="2" Margin="18,0,18,16">
+
+                <!-- ==================== STEP 1: SYSTEM & NETWORK CHECK ==================== -->
+                <StackPanel x:Name="Step1Panel" Visibility="Visible">
+                    <TextBlock Text="System &amp; Network Readiness" Foreground="#F8FAFC" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock Text="UniCast PC optimizes encoding and networking automatically for your GPU and Wi-Fi."
+                               Foreground="#94A3B8" FontSize="12" Margin="0,3,0,12"/>
+
+                    <ProgressBar x:Name="Step1Progress" Height="3" IsIndeterminate="True" Foreground="#38BDF8" Background="#1E293B" BorderThickness="0" Margin="0,0,0,10"/>
+
+                    <Border Background="#152035" BorderBrush="#243451" BorderThickness="1" CornerRadius="10" Padding="14,10">
+                        <StackPanel>
+                            <!-- GPU / Encoder -->
+                            <Grid Margin="0,4">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Ellipse x:Name="DotGpu" Width="9" Height="9" Fill="#64748B" VerticalAlignment="Top" Margin="0,4,0,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="GPU &amp; Video Encoder" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="TxtGpuDetail" Text="Probing hardware encoders (NVENC / AMF / QuickSync)..." Foreground="#94A3B8" FontSize="11" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Separator Background="#22314C" Margin="0,6"/>
+
+                            <!-- FFmpeg -->
+                            <Grid Margin="0,4">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Ellipse x:Name="DotFfmpeg" Width="9" Height="9" Fill="#64748B" VerticalAlignment="Top" Margin="0,4,0,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="FFmpeg Streaming Engine" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="TxtFfmpegDetail" Text="Checking FFmpeg availability..." Foreground="#94A3B8" FontSize="11" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Separator Background="#22314C" Margin="0,6"/>
+
+                            <!-- Firewall -->
+                            <Grid Margin="0,4">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Ellipse x:Name="DotFirewall" Width="9" Height="9" Fill="#64748B" VerticalAlignment="Top" Margin="0,4,0,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Windows Firewall (Local LAN Stream)" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="TxtFirewallDetail" Text="Checking inbound LAN rule..." Foreground="#94A3B8" FontSize="11" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Separator Background="#22314C" Margin="0,6"/>
+
+                            <!-- Network Profile & Wi-Fi Band -->
+                            <Grid Margin="0,4">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Ellipse x:Name="DotNetwork" Width="9" Height="9" Fill="#64748B" VerticalAlignment="Top" Margin="0,4,0,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Wi-Fi Band &amp; Network Profile" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="TxtNetworkDetail" Text="Inspecting Wi-Fi profile..." Foreground="#94A3B8" FontSize="11" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- One-click Fix Automatically Banner -->
+                    <Border x:Name="AutoFixBanner"
+                            Background="#2A2013"
+                            BorderBrush="#B45309"
+                            BorderThickness="1"
+                            CornerRadius="9"
+                            Padding="12,9"
+                            Margin="0,12,0,0"
+                            Visibility="Collapsed">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="AutoFixText"
+                                       Text="Firewall rule or Public Wi-Fi profile may block Smart TV streaming."
+                                       Foreground="#FDE68A"
+                                       FontSize="11.5"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,10,0"/>
+                            <Button x:Name="FixAutoBtn"
+                                    Grid.Column="1"
+                                    Style="{StaticResource PrimaryBtn}"
+                                    Background="#D97706"
+                                    Height="32"
+                                    Padding="12,0"
+                                    Content="Fix Automatically"
+                                    Click="FixAutomatically_Click"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- ==================== STEP 2: FIND & PAIR SMART TV ==================== -->
+                <StackPanel x:Name="Step2Panel" Visibility="Collapsed">
+                    <Grid Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Find &amp; Select Your Smart TV" Foreground="#F8FAFC" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="WizardScanStatus" Text="Scanning Google Cast, Miracast &amp; DIAL devices..." Foreground="#94A3B8" FontSize="11.5" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Button x:Name="WizardRefreshBtn" Style="{StaticResource SecondaryBtn}" Height="30" Padding="12,0"
+                                Content="Refresh Scan" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                Click="WizardRefreshScan_Click"/>
+                    </Grid>
+
+                    <ProgressBar x:Name="WizardScanProgress" Height="3" IsIndeterminate="True" Foreground="#38BDF8" Background="#1E293B" BorderThickness="0" Margin="0,0,0,8"/>
+
+                    <Border Background="#141F33" BorderBrush="#243451" BorderThickness="1" CornerRadius="10" MinHeight="165" MaxHeight="220">
+                        <Grid>
+                            <ListBox x:Name="WizardDeviceList"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Padding="5"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     SelectionChanged="WizardDeviceList_SelectionChanged">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="Padding" Value="0"/>
+                                        <Setter Property="Margin" Value="0,2"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <Border x:Name="ItemBd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="11,9" Cursor="Hand">
+                                                        <ContentPresenter/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ItemBd" Property="Background" Value="#1E2D47"/></Trigger>
+                                                        <Trigger Property="IsSelected" Value="True">
+                                                            <Setter TargetName="ItemBd" Property="Background" Value="#172D4A"/>
+                                                            <Setter TargetName="ItemBd" Property="BorderBrush" Value="#38BDF8"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Background="#1F2E49" BorderBrush="#31466B" BorderThickness="1" CornerRadius="4" Padding="5,1" Margin="0,0,7,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding BrandBadge}" Foreground="#93C5FD" FontSize="9" FontWeight="Bold"/>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding DisplayTitle}" Foreground="#F8FAFC" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding Subtitle}" Foreground="#94A3B8" FontSize="11" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Background="#162842" BorderBrush="#2B4870" BorderThickness="1" CornerRadius="5" Padding="7,3" VerticalAlignment="Center" Margin="8,0,0,0">
+                                                <TextBlock Text="{Binding ProtocolTag}" Foreground="#38BDF8" FontSize="10" FontWeight="SemiBold"/>
+                                            </Border>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <TextBlock x:Name="WizardEmptyHint"
+                                       Text="No Smart TVs found yet. Ensure your TV is powered on and connected to the same Wi-Fi network, then click Refresh Scan."
+                                       Foreground="#64748B" FontSize="11.5" TextWrapping="Wrap" TextAlignment="Center"
+                                       VerticalAlignment="Center" Margin="24" Visibility="Collapsed"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Dual-Protocol Picker (shown if selected TV supports both Google Cast & Miracast) -->
+                    <Border x:Name="WizardDualProtoPanel" Background="#152035" BorderBrush="#263652" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,8,0,0" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Preferred protocol:" Foreground="#CBD5E1" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <RadioButton x:Name="RadioProtoCast" Content="Google Cast (LAN)" Foreground="#F1F5F9" FontSize="11.5" IsChecked="True" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                            <RadioButton x:Name="RadioProtoMiracast" Content="Miracast (Direct)" Foreground="#F1F5F9" FontSize="11.5" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid Margin="0,8,0,0">
+                        <CheckBox x:Name="WizardShowAllCheck" Content="Show non-TV / audio-only devices" Foreground="#94A3B8" FontSize="11"
+                                  VerticalAlignment="Center" Checked="WizardShowAll_Changed" Unchecked="WizardShowAll_Changed"/>
+                        <Button Content="Enter TV IP / name manually" HorizontalAlignment="Right"
+                                Background="Transparent" Foreground="#38BDF8" BorderThickness="0" FontSize="11" Cursor="Hand"
+                                Click="WizardToggleManual_Click"/>
+                    </Grid>
+
+                    <Grid x:Name="WizardManualRow" Margin="0,8,0,0" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <TextBox x:Name="WizardManualInput" Height="32" Background="#141F33" Foreground="#F8FAFC" CaretBrush="#38BDF8"
+                                 BorderBrush="#334155" BorderThickness="1" Padding="8,5" FontSize="12" VerticalContentAlignment="Center"/>
+                        <Button Grid.Column="1" Style="{StaticResource SecondaryBtn}" Height="32" Margin="6,0,0,0" Content="Add TV"
+                                Click="WizardAddManual_Click"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- ==================== STEP 3: PERFORMANCE PRESET & SHORTCUTS ==================== -->
+                <StackPanel x:Name="Step3Panel" Visibility="Collapsed">
+                    <TextBlock Text="Performance Preset &amp; Shortcuts" Foreground="#F8FAFC" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="WizardRecommendReason"
+                               Text="Choose your preferred streaming balance (changeable anytime from the tray)."
+                               Foreground="#94A3B8" FontSize="11.5" TextWrapping="Wrap" Margin="0,3,0,12"/>
+
+                    <RadioButton x:Name="PresetUltraFastRadio" GroupName="QualityPreset" Style="{StaticResource PresetRadioCard}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Ultra-Fast (540p / 30fps • 1.5 Mbps)" Foreground="#F8FAFC" FontSize="12.5" FontWeight="SemiBold"/>
+                                <Border x:Name="BadgeRecUltra" Background="#064E3B" CornerRadius="4" Padding="5,1" Margin="8,0,0,0" Visibility="Collapsed">
+                                    <TextBlock Text="RECOMMENDED" Foreground="#34D399" FontSize="9" FontWeight="Bold"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="Lowest latency &amp; CPU load — ideal for older integrated GPUs &amp; congested 2.4GHz Wi-Fi"
+                                       Foreground="#94A3B8" FontSize="11" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton x:Name="PresetBalancedRadio" GroupName="QualityPreset" Style="{StaticResource PresetRadioCard}" IsChecked="True">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Balanced Smooth (720p / 30fps • 2.2 Mbps)" Foreground="#F8FAFC" FontSize="12.5" FontWeight="SemiBold"/>
+                                <Border x:Name="BadgeRecBalanced" Background="#064E3B" CornerRadius="4" Padding="5,1" Margin="8,0,0,0" Visibility="Visible">
+                                    <TextBlock Text="RECOMMENDED" Foreground="#34D399" FontSize="9" FontWeight="Bold"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="Default smooth 720p mirroring with strict VBV rate control for 2.4GHz &amp; 5GHz Wi-Fi"
+                                       Foreground="#94A3B8" FontSize="11" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton x:Name="PresetSharpRadio" GroupName="QualityPreset" Style="{StaticResource PresetRadioCard}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Sharp HD (1080p / 30fps • 4.5 Mbps)" Foreground="#F8FAFC" FontSize="12.5" FontWeight="SemiBold"/>
+                                <Border x:Name="BadgeRecSharp" Background="#064E3B" CornerRadius="4" Padding="5,1" Margin="8,0,0,0" Visibility="Collapsed">
+                                    <TextBlock Text="RECOMMENDED" Foreground="#34D399" FontSize="9" FontWeight="Bold"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="Full HD clarity — best for 5GHz Wi-Fi or wired Ethernet + hardware GPU encoder"
+                                       Foreground="#94A3B8" FontSize="11" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <Border Background="#152035" BorderBrush="#243451" BorderThickness="1" CornerRadius="9" Padding="13,10" Margin="0,4,0,0">
+                        <StackPanel>
+                            <CheckBox x:Name="ChkStreamAudio" Content="Stream PC System Audio (WASAPI Loopback — zero virtual driver)"
+                                      Foreground="#E2E8F0" FontSize="12" IsChecked="True" Margin="0,0,0,7"/>
+                            <CheckBox x:Name="ChkDesktopShortcut" Content="Create Desktop Shortcut (UniCast PC)"
+                                      Foreground="#E2E8F0" FontSize="12" IsChecked="True" Margin="0,0,0,7"/>
+                            <CheckBox x:Name="ChkStartMinimized" Content="Start Minimized in System Tray on future launches"
+                                      Foreground="#E2E8F0" FontSize="12" IsChecked="False"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <!-- Footer Navigation -->
+            <Border Grid.Row="3" Background="#121C30" BorderBrush="#20304B" BorderThickness="0,1,0,0" CornerRadius="0,0,15,15" Padding="18,12">
+                <Grid>
+                    <Button x:Name="BackBtn" Style="{StaticResource SecondaryBtn}" Content="← Back" HorizontalAlignment="Left" Visibility="Collapsed" Click="Back_Click"/>
+                    <Button x:Name="RecheckBtn" Style="{StaticResource SecondaryBtn}" Content="Re-check" HorizontalAlignment="Left" Visibility="Visible" Click="Recheck_Click"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="NextFinishBtn" Style="{StaticResource PrimaryBtn}" Content="Next: Find TV →" Click="NextOrFinish_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

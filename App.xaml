@@ -1,0 +1,19 @@
+<Application x:Class="UniCastPC.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <SolidColorBrush x:Key="BgBase" Color="#0F172A"/>
+        <SolidColorBrush x:Key="BgCard" Color="#182338"/>
+        <SolidColorBrush x:Key="BgHover" Color="#23314D"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#283856"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F1F5F9"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="AccentBlue" Color="#0EA5E9"/>
+        <SolidColorBrush x:Key="AccentBlueHover" Color="#38BDF8"/>
+        <SolidColorBrush x:Key="AccentGreen" Color="#34D399"/>
+        <SolidColorBrush x:Key="AccentAmber" Color="#FBBF24"/>
+        <SolidColorBrush x:Key="AccentRed" Color="#E11D48"/>
+        <SolidColorBrush x:Key="AccentRedHover" Color="#F43F5E"/>
+    </Application.Resources>
+</Application>
